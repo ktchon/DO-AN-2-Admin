@@ -2,8 +2,7 @@ import 'package:kc_admin_panel/data/order/order_repository.dart';
 import '../../../data/user/user_repository.dart';
 import '../../models/user/user_model.dart';
 import '../../models/user/address_model.dart';
-import '../../models/order/order_model.dart'; 
-
+import 'package:kc_admin_panel/Admin/models/order/order_model_dashboard.dart';
 
 class UserController {
   final repo = UserRepository();

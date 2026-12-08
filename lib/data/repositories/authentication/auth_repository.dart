@@ -46,22 +46,21 @@ class AuthRepository {
         'message': 'Đăng nhập Admin thành công',
       };
     } on FirebaseAuthException catch (e) {
-      String message = 'Đăng nhập thất bại';
-      switch (e.code) {
-        case 'user-not-found':
-          message = 'Email không tồn tại';
-          break;
-        case 'wrong-password':
-          message = 'Mật khẩu không đúng';
-          break;
-        case 'invalid-email':
-          message = 'Email không hợp lệ';
-          break;
-        case 'user-disabled':
-          message = 'Tài khoản đã bị khóa';
-          break;
-      }
-      return {'success': false, 'message': message};
+      print('AUTH ERROR CODE: ${e.code}');
+      print('AUTH ERROR MESSAGE: ${e.message}');
+
+      return {
+        'success': false,
+        'message': 'Firebase Auth Error: ${e.code}',
+      };
+    } catch (e, stackTrace) {
+      print('GENERAL ERROR: $e');
+      print(stackTrace);
+
+      return {
+        'success': false,
+        'message': 'Lỗi hệ thống: $e',
+      };
     } catch (e) {
       return {'success': false, 'message': 'Lỗi: $e'};
     }

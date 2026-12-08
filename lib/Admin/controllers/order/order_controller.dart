@@ -1,21 +1,21 @@
 import 'package:kc_admin_panel/data/order/order_repository.dart';
-import '../../models/order/order_model.dart';
+import 'package:kc_admin_panel/Admin/models/order/order_model_dashboard.dart';
 
 class OrderController {
-  final repo = OrderRepository();
+  final OrderRepository repo = OrderRepository();
 
-  Stream<List<OrderModel>> getAllOrders() => repo.getAllOrders();
+  /// Theo dõi toàn bộ đơn hàng trong hệ thống.
+  Stream<List<OrderModel>> getAllOrders() {
+    return repo.getAllOrders();
+  }
 
-  Stream<List<OrderModel>> getOrdersByUser(String userId) =>
-      repo.getOrdersByUser(userId);
+  /// Lấy đơn hàng theo khách hàng.
+  Stream<List<OrderModel>> getOrdersByUser(String userId) {
+    return repo.getOrdersByUser(userId);
+  }
 
-  Future<void> updateOrderStatus(
-          String userId, String orderId, String newStatus) =>
-      repo.updateOrderStatus(userId, orderId, newStatus);
-
-  Future<void> deleteOrder(String userId, String orderId) =>
-      repo.deleteOrder(userId, orderId);
-
-  Future<Map<String, dynamic>?> getUserInfo(String userId) =>
-      repo.getUserInfo(userId);
+  /// Chỉ đọc thông tin khách hàng.
+  Future<Map<String, dynamic>?> getUserInfo(String userId) {
+    return repo.getUserInfo(userId);
+  }
 }

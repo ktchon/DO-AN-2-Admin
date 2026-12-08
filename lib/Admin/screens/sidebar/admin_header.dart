@@ -55,23 +55,32 @@ class _AdminHeaderState extends State<AdminHeader> {
     return Container(
       height: 76,
       padding: const EdgeInsets.symmetric(horizontal: 30),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: Colors.white,
-        border: Border(bottom: BorderSide(color: Colors.black12)),
+        border: Border.all(
+          color: Colors.green,
+          width: 1,
+        ),
       ),
       child: Row(
         children: [
           // Search bar
           Expanded(
-            child: TextField(
-              decoration: InputDecoration(
-                hintText: 'Search anything...',
-                prefixIcon: const Icon(Icons.search),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
+            child: Visibility(
+              visible: false, // Đổi thành true khi muốn hiện lại
+              maintainSize: true,
+              maintainAnimation: true,
+              maintainState: true,
+              child: TextField(
+                decoration: InputDecoration(
+                  hintText: 'Search anything...',
+                  prefixIcon: const Icon(Icons.search),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  filled: true,
+                  fillColor: const Color(0xFFF8F9FA),
                 ),
-                filled: true,
-                fillColor: const Color(0xFFF8F9FA),
               ),
             ),
           ),
@@ -88,7 +97,7 @@ class _AdminHeaderState extends State<AdminHeader> {
                 tooltip: 'Xem thông báo',
                 color: Colors.white,
                 constraints: const BoxConstraints(
-                  minWidth: 300, 
+                  minWidth: 300,
                 ),
                 icon: Stack(
                   children: [

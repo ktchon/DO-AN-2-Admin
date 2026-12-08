@@ -121,17 +121,16 @@ class _ReportsScreenState extends State<ReportsScreen> {
                                                 : "—")),
                                             DataCell(
                                               IconButton(
-                                                icon: const Icon(Icons.visibility,
-                                                    color: Colors.blue),
-                                                onPressed: () => Navigator.push(
-                                                  context,
-                                                  MaterialPageRoute(
-                                                    builder: (_) =>
-                                                        ReportDetailScreen(report: report, reviewId: null,),
-                                                  ),
-                                                ),
-                                                tooltip: "Xem chi tiết"
-                                              ),
+                                                  icon: const Icon(Icons.visibility,
+                                                      color: Colors.blue),
+                                                  onPressed: () => Navigator.push(
+                                                        context,
+                                                        MaterialPageRoute(
+                                                            builder: (_) => ReportDetailScreen(
+                                                                  report: report,
+                                                                )),
+                                                      ),
+                                                  tooltip: "Xem chi tiết"),
                                             ),
                                           ],
                                         );

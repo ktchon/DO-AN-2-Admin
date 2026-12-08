@@ -72,20 +72,41 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Row(
-            children: [
-              Container(
+          Expanded(
+            flex: 5,
+            child: Row(
+              children: [
+                Container(
                   width: 14,
                   height: 14,
-                  decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
-              const SizedBox(width: 10),
-              Text(status),
-            ],
+                  decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+                ),
+                const SizedBox(width: 10),
+                Flexible(
+                  child: Text(
+                    status,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
+            ),
           ),
-          Text(orders),
-          Text(total, style: const TextStyle(fontWeight: FontWeight.w600)),
+          Expanded(
+            flex: 2,
+            child: Text(
+              orders,
+              textAlign: TextAlign.center,
+            ),
+          ),
+          Expanded(
+            flex: 3,
+            child: Text(
+              total,
+              textAlign: TextAlign.right,
+              style: const TextStyle(fontWeight: FontWeight.w600),
+            ),
+          ),
         ],
       ),
     );
@@ -156,8 +177,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           const SizedBox(height: 24),
 
           // Biểu đồ
-          SizedBox(
-            height: 320,
+          Expanded(
             child: isAllZero
                 ? Center(
                     child: Column(
@@ -182,6 +202,22 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                       alignment: BarChartAlignment.spaceAround,
                       maxY: maxY,
                       minY: 0,
+                      barTouchData: BarTouchData(
+                        enabled: true,
+                        touchTooltipData: BarTouchTooltipData(
+                          getTooltipColor: (group) => const Color(0xFF1E88E5), // Màu nền ô vuông
+                          getTooltipItem: (group, groupIndex, rod, rodIndex) {
+                            return BarTooltipItem(
+                              _formatCurrency(rod.toY),
+                              const TextStyle(
+                                color: Colors.white, // Màu chữ bên trong ô vuông
+                                fontWeight: FontWeight.w600,
+                                fontSize: 12,
+                              ),
+                            );
+                          },
+                        ),
+                      ),
                       barGroups: List.generate(salesData.length, (i) {
                         return BarChartGroupData(
                           x: i,
@@ -268,11 +304,27 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           ),
           const SizedBox(height: 24),
           const Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Trạng thái', style: TextStyle(fontWeight: FontWeight.w500)),
-              Text('Số đơn', style: TextStyle(fontWeight: FontWeight.w500)),
-              Text('Tổng tiền', style: TextStyle(fontWeight: FontWeight.w500)),
+              Expanded(
+                flex: 5,
+                child: Text('Trạng thái', style: TextStyle(fontWeight: FontWeight.w500)),
+              ),
+              Expanded(
+                flex: 2,
+                child: Text(
+                  'Số đơn',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontWeight: FontWeight.w500),
+                ),
+              ),
+              Expanded(
+                flex: 3,
+                child: Text(
+                  'Tổng tiền',
+                  textAlign: TextAlign.right,
+                  style: TextStyle(fontWeight: FontWeight.w500),
+                ),
+              ),
             ],
           ),
           const Divider(height: 20),
@@ -290,50 +342,71 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   }
 
   // Recent Orders Table
+  // Recent Orders Table
   Widget _buildRecentOrdersTable() {
     return Container(
+      width: double.infinity,
       padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Colors.grey.shade200, width: 1.5),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Đơn hàng gần đây',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+          const Text(
+            'Đơn hàng gần đây',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+          ),
           const SizedBox(height: 16),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: DataTable(
-              columnSpacing: 50,
-              headingTextStyle: const TextStyle(fontWeight: FontWeight.w600),
-              columns: const [
-                DataColumn(label: Text('Mã đơn')),
-                DataColumn(label: Text('Ngày')),
-                DataColumn(label: Text('Số sản phẩm')),
-                DataColumn(label: Text('Trạng thái')),
-                DataColumn(label: Text('Tổng tiền')),
-              ],
-              rows: _controller.recentOrdersList.map((order) {
-                final statusStyle = _getStatusStyle(order.status);
-                return DataRow(
-                  cells: [
-                    DataCell(Text(order.id)),
-                    DataCell(Text(_formatDate(order.createdAt))),
-                    DataCell(Text('${order.itemCount} sản phẩm')),
-                    DataCell(
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: statusStyle['color'],
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Text(order.status, style: const TextStyle(fontSize: 13)),
-                      ),
-                    ),
-                    DataCell(Text(_formatCurrency(order.totalAmount ?? 0))),
-                  ],
-                );
-              }).toList(),
-            ),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              return SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minWidth: constraints.maxWidth),
+                  child: DataTable(
+                    columnSpacing: 50,
+                    headingTextStyle: const TextStyle(fontWeight: FontWeight.w600),
+                    columns: const [
+                      DataColumn(label: Text('Mã đơn')),
+                      DataColumn(label: Text('Ngày')),
+                      DataColumn(label: Text('Số sản phẩm')),
+                      DataColumn(label: Text('Trạng thái')),
+                      DataColumn(label: Text('Tổng tiền')),
+                    ],
+                    rows: _controller.recentOrdersList.map((order) {
+                      final statusStyle = _getStatusStyle(order.status);
+                      return DataRow(
+                        cells: [
+                          DataCell(Text(order.id)),
+                          DataCell(Text(_formatDate(order.createdAt))),
+                          DataCell(Text('${order.itemCount} sản phẩm')),
+                          DataCell(
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 4,
+                              ),
+                              decoration: BoxDecoration(
+                                color: statusStyle['color'],
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              child: Text(
+                                order.status,
+                                style: const TextStyle(fontSize: 13),
+                              ),
+                            ),
+                          ),
+                          DataCell(Text(_formatCurrency(order.totalAmount ?? 0))),
+                        ],
+                      );
+                    }).toList(),
+                  ),
+                ),
+              );
+            },
           ),
         ],
       ),
@@ -368,49 +441,79 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                                   const SizedBox(height: 24),
 
                                   // Metric Cards
-                                  GridView.count(
-                                    crossAxisCount: 4,
+                                  GridView.builder(
                                     shrinkWrap: true,
-                                    crossAxisSpacing: 20,
-                                    mainAxisSpacing: 20,
-                                    childAspectRatio: 2.2,
-                                    children: [
-                                      MetricCard(
+                                    physics: const NeverScrollableScrollPhysics(),
+                                    itemCount: 5,
+                                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                                      crossAxisCount: 5,
+                                      crossAxisSpacing: 12,
+                                      mainAxisSpacing: 12,
+                                      mainAxisExtent: 160,
+                                    ),
+                                    itemBuilder: (context, index) {
+                                      final metricCards = [
+                                        MetricCard(
                                           icon: Icons.attach_money,
                                           title: 'Tổng doanh thu',
                                           value: _formatCurrency(_controller.salesTotal),
                                           change: '',
-                                          isIncrease: true),
-                                      MetricCard(
+                                          isIncrease: true,
+                                        ),
+                                        MetricCard(
                                           icon: Icons.shopping_bag_outlined,
                                           title: 'Giá trị đơn trung bình',
                                           value: _formatCurrency(_controller.avgOrderValue),
                                           change: '',
-                                          isIncrease: true),
-                                      MetricCard(
+                                          isIncrease: true,
+                                        ),
+                                        MetricCard(
                                           icon: Icons.receipt_long_outlined,
                                           title: 'Tổng số đơn hàng',
                                           value: '${_controller.totalOrders}',
                                           change: '',
-                                          isIncrease: true),
-                                      MetricCard(
+                                          isIncrease: true,
+                                        ),
+                                        MetricCard(
                                           icon: Icons.people_outline,
                                           title: 'Tổng số khách hàng',
                                           value: '${_controller.totalUsers}',
                                           change: '',
-                                          isIncrease: true),
-                                    ],
+                                          isIncrease: true,
+                                        ),
+                                        MetricCard(
+                                          icon: Icons.store_outlined,
+                                          title: 'Tổng số cửa hàng',
+                                          value: '${_controller.totalShops}',
+                                          change: '',
+                                          isIncrease: true,
+                                        ),
+                                      ];
+                                      return metricCards[index];
+                                    },
                                   ),
 
                                   const SizedBox(height: 30),
 
+                                
                                   // Charts
                                   Row(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      Expanded(flex: 2, child: _buildSalesChart()),
+                                      Expanded(
+                                        flex: 2,
+                                        child: SizedBox(
+                                          height: 520,
+                                          child: _buildSalesChart(),
+                                        ),
+                                      ),
                                       const SizedBox(width: 24),
-                                      Expanded(child: _buildOrdersStatusChart()),
+                                      Expanded(
+                                        child: SizedBox(
+                                          height: 520,
+                                          child: _buildOrdersStatusChart(),
+                                        ),
+                                      ),
                                     ],
                                   ),
 

@@ -2,8 +2,15 @@ class AppRoutes {
   // Admin routes
   static const String adminLogin = '/admin/login';
   static const String adminDashboard = '/admin/dashboard';
+
   static const String order = '/admin/orders';
   static const String customer = '/admin/customers';
+
+  // Seller management
+  static const String sellerApproval = '/admin/seller-approvals';
+  static const String productApproval = '/admin/product-approvals';
+  static const String sellerList = '/admin/sellers';
+
   static const String report = '/admin/reports';
   static const String product = '/admin/products';
   static const String categories = '/admin/categories';

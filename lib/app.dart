@@ -9,9 +9,12 @@ import 'package:kc_admin_panel/Admin/screens/login/login_screen.dart';
 import 'package:kc_admin_panel/Admin/screens/media/media_screen.dart';
 import 'package:kc_admin_panel/Admin/screens/notification/notifications_screen.dart';
 import 'package:kc_admin_panel/Admin/screens/order/order_screen.dart';
+import 'package:kc_admin_panel/Admin/screens/products/product_approval_screen.dart';
 import 'package:kc_admin_panel/Admin/screens/products/products_screen.dart';
 import 'package:kc_admin_panel/Admin/screens/profile/profile_screen.dart';
 import 'package:kc_admin_panel/Admin/screens/report/reports_screen.dart';
+import 'package:kc_admin_panel/Admin/screens/seller/seller_approval_screen.dart';
+import 'package:kc_admin_panel/Admin/screens/seller/seller_list_screen.dart';
 import 'package:kc_admin_panel/Admin/screens/setting/settings_screen.dart';
 import 'package:kc_admin_panel/Admin/screens/user/customer_screen.dart';
 import 'package:kc_admin_panel/routes/routes.dart';
@@ -30,6 +33,11 @@ class MyAdminApp extends StatelessWidget {
         AppRoutes.adminDashboard: (context) => const AdminDashboardScreen(),
         AppRoutes.order: (context) => const OrdersScreen(),
         AppRoutes.customer: (context) => const CustomersScreen(),
+        // Seller management
+        AppRoutes.sellerApproval: (context) => const SellerApprovalScreen(),
+        AppRoutes.productApproval: (context) => const ProductApprovalScreen(),
+        AppRoutes.sellerList: (context) => const SellerListScreen(),
+        
         AppRoutes.report: (context) => const ReportsScreen(),
         AppRoutes.product: (context) => const ProductsScreen(),
         AppRoutes.categories: (context) => const CategoriesScreen(),
@@ -42,7 +50,7 @@ class MyAdminApp extends StatelessWidget {
         AppRoutes.setting: (context) => const SettingsScreen(),
       },
       theme: ThemeData(
-        fontFamily: 'Roboto', 
+        fontFamily: 'Roboto',
         textTheme: const TextTheme(
           bodyMedium: TextStyle(fontFamily: 'Roboto'),
         ),

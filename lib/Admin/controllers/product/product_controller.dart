@@ -1,60 +1,55 @@
+
 import 'package:flutter/material.dart';
-import 'package:kc_admin_panel/Admin/models/products/product_model.dart';
-import 'package:kc_admin_panel/data/product/product_repository.dart';
+import 'package:kc_admin_panel/Admin/models/products/admin_product_model.dart';
+import 'package:kc_admin_panel/data/product/admin_product_repository.dart';
 
-class ProductController with ChangeNotifier {
-  final ProductRepository _repository = ProductRepository();
+class ProductController extends ChangeNotifier {
+  final AdminProductRepository _repository = AdminProductRepository();
 
-  // Stream lấy danh sách sản phẩm
-  Stream<List<ProductModel>> getProducts() {
-    return _repository.getProductsStream();
+  String _searchQuery = '';
+
+  String get searchQuery => _searchQuery;
+
+  Stream<List<AdminProductModel>>? _productsStream;
+
+  /// Chỉ tạo một stream để tránh đăng ký lại listener
+  /// mỗi lần giao diện rebuild.
+  Stream<List<AdminProductModel>> getProducts() {
+    return _productsStream ??= _repository.watchProducts();
   }
 
-  // Tạo sản phẩm mới
-  Future<void> createProduct(ProductModel product) async {
-    try {
-      await _repository.createProduct(product);
+  /// Tìm kiếm theo tên sản phẩm, SKU, Shop và ID.
+  void setSearchQuery(String value) {
+    final query = value.trim().toLowerCase();
 
-      // Buộc giao diện refresh ngay lập tức
-      notifyListeners();
+    if (_searchQuery == query) return;
 
-      print("✅ Product created successfully: ${product.id}");
-    } catch (e) {
-      print("❌ Create product error: $e");
-      rethrow;
-    }
+    _searchQuery = query;
+    notifyListeners();
   }
 
-  // Cập nhật sản phẩm
-  Future<void> updateProduct(String productId, Map<String, dynamic> data) async {
-    try {
-      await _repository.updateProduct(productId, data);
-      notifyListeners();
-    } catch (e) {
-      print("❌ Update product error: $e");
-      rethrow;
-    }
+  List<AdminProductModel> filterProducts(
+    List<AdminProductModel> products,
+  ) {
+    if (_searchQuery.isEmpty) return products;
+
+    return products.where((product) {
+      return product.title.toLowerCase().contains(_searchQuery) ||
+          product.searchName.toLowerCase().contains(_searchQuery) ||
+          product.sku.toLowerCase().contains(_searchQuery) ||
+          product.shopName.toLowerCase().contains(_searchQuery) ||
+          product.id.toLowerCase().contains(_searchQuery) ||
+          product.brandName.toLowerCase().contains(_searchQuery);
+    }).toList();
   }
 
-  // Xóa sản phẩm
+  /// Xem chi tiết sản phẩm mới nhất.
+  Future<AdminProductModel?> getProductById(String productId) {
+    return _repository.getProductById(productId);
+  }
+
+  /// Admin chỉ được phép xóa sản phẩm.
   Future<void> deleteProduct(String productId) async {
-    try {
-      await _repository.deleteProduct(productId);
-      notifyListeners();
-    } catch (e) {
-      print("❌ Delete product error: $e");
-      rethrow;
-    }
-  }
-
-  // Toggle Featured
-  Future<void> toggleFeatured(String productId, bool isFeatured) async {
-    try {
-      await _repository.toggleFeatured(productId, isFeatured);
-      notifyListeners();
-    } catch (e) {
-      print("❌ Toggle featured error: $e");
-      rethrow;
-    }
+    await _repository.deleteProduct(productId);
   }
 }

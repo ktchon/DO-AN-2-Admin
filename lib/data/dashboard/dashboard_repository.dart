@@ -9,22 +9,22 @@ class DashboardRepository {
   Stream<List<OrderModel>> watchAllOrders() {
     return _db
         .collectionGroup('Orders')
-        .orderBy('orderDate', descending: true)   
+        .orderBy('orderDate', descending: true)
         .snapshots()
-        .map((snap) => snap.docs
-            .map((doc) => OrderModel.fromDocument(doc))
-            .toList());
+        .map((snap) => snap.docs.map((doc) => OrderModel.fromDocument(doc)).toList());
   }
 
   // ─── ALL USERS (realtime) ────────────────────────────────────────────────
   Stream<List<UserModel>> watchAllUsers() {
-    return _db
-        .collection('Users')
-        .orderBy(FieldPath.documentId, descending: true)
-        .snapshots()
-        .map((snap) => snap.docs
-            .map((doc) => UserModel.fromDocument(doc))
-            .toList());
+    return _db.collection('Users').snapshots().map((snap) {
+      final users = snap.docs.map((doc) => UserModel.fromDocument(doc)).toList();
+      return users.reversed.toList();
+    });
+  }
+
+  // ─── ALL SHOPS (realtime) ────────────────────────────────────────────────
+  Stream<int> watchAllShops() {
+    return _db.collection('Shops').snapshots().map((snap) => snap.docs.length);
   }
 
   // ─── RECENT ORDERS (10 đơn mới nhất) ─────────────────────────────────────
@@ -34,9 +34,7 @@ class DashboardRepository {
         .orderBy('orderDate', descending: true)
         .limit(limit)
         .snapshots()
-        .map((snap) => snap.docs
-            .map((doc) => OrderModel.fromDocument(doc))
-            .toList());
+        .map((snap) => snap.docs.map((doc) => OrderModel.fromDocument(doc)).toList());
   }
 
   // ─── WEEKLY ORDERS (7 ngày gần nhất) ─────────────────────────────────────
@@ -49,10 +47,9 @@ class DashboardRepository {
         .where('orderDate', isGreaterThanOrEqualTo: fromTimestamp)
         .orderBy('orderDate', descending: true)
         .snapshots()
-        .map((snap) => snap.docs
-            .map((doc) => OrderModel.fromDocument(doc))
-            .toList());
+        .map((snap) => snap.docs.map((doc) => OrderModel.fromDocument(doc)).toList());
   }
+
   // ─── MONTHLY ORDERS (6 tháng gần nhất) ───────────────────────────────────
   Stream<List<OrderModel>> watchMonthlyOrders() {
     final fromDate = DateTime.now().subtract(const Duration(days: 180)); // ~6 tháng
@@ -63,9 +60,7 @@ class DashboardRepository {
         .where('orderDate', isGreaterThanOrEqualTo: fromTimestamp)
         .orderBy('orderDate', descending: true)
         .snapshots()
-        .map((snap) => snap.docs
-            .map((doc) => OrderModel.fromDocument(doc))
-            .toList());
+        .map((snap) => snap.docs.map((doc) => OrderModel.fromDocument(doc)).toList());
   }
 
   // ─── YEARLY ORDERS (12 tháng gần nhất ~ 1 năm) ───────────────────────────
@@ -78,8 +73,6 @@ class DashboardRepository {
         .where('orderDate', isGreaterThanOrEqualTo: fromTimestamp)
         .orderBy('orderDate', descending: true)
         .snapshots()
-        .map((snap) => snap.docs
-            .map((doc) => OrderModel.fromDocument(doc))
-            .toList());
+        .map((snap) => snap.docs.map((doc) => OrderModel.fromDocument(doc)).toList());
   }
 }

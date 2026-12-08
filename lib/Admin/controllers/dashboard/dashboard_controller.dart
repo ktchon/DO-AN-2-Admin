@@ -27,6 +27,10 @@ class DashboardController with ChangeNotifier {
 
   int _pendingStreams = 0;
 
+  int _totalShops = 0;
+
+  StreamSubscription<int>? _shopsSub;
+
   // ─── Constructor ───────────────────────────────────────────────────────────
   DashboardController() {
     _subscribeToAllStreams();
@@ -35,7 +39,7 @@ class DashboardController with ChangeNotifier {
   void _subscribeToAllStreams() {
     isLoading = true;
     error = null;
-    _pendingStreams = 6; // allOrders, recent, weekly, monthly, yearly, users
+    _pendingStreams = 7; // allOrders, recent, weekly, monthly, yearly, users, shops
 
     notifyListeners();
 
@@ -92,6 +96,15 @@ class DashboardController with ChangeNotifier {
       },
       onError: (e) => _onStreamError(e),
     );
+
+    // Shops
+    _shopsSub = _repo.watchAllShops().listen(
+      (count) {
+        _totalShops = count;
+        _onStreamDataReceived();
+      },
+      onError: (e) => _onStreamError(e),
+    );
   }
 
   void _onStreamDataReceived() {
@@ -113,6 +126,7 @@ class DashboardController with ChangeNotifier {
 
   // Hàm refresh thủ công (gọi khi cần tải lại dữ liệu)
   void refresh() {
+    _totalShops = 0;
     // Hủy tất cả subscription cũ
     _disposeSubscriptions();
 
@@ -146,6 +160,9 @@ class DashboardController with ChangeNotifier {
     _monthlyOrdersSub = null;
     _yearlyOrdersSub = null;
     _usersSub = null;
+
+    _shopsSub?.cancel();
+    _shopsSub = null;
   }
 
   // ─── Computed Getters ──────────────────────────────────────────────────────
@@ -157,6 +174,7 @@ class DashboardController with ChangeNotifier {
   int get totalUsers => _users.length;
 
   List<OrderModel> get recentOrdersList => _recentOrders;
+  int get totalShops => _totalShops;
 
   // Weekly Sales Data
   List<double> get weeklySalesData {

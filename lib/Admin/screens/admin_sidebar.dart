@@ -3,6 +3,7 @@ import 'package:iconsax/iconsax.dart';
 import 'package:kc_admin_panel/Admin/models/setting/setting_model.dart';
 import 'package:kc_admin_panel/Admin/screens/sidebar/admin_sidebar_menu.dart';
 import 'package:kc_admin_panel/data/setting/app_settings_service.dart';
+import 'package:kc_admin_panel/routes/routes.dart';
 
 class AdminSidebar extends StatelessWidget {
   final String currentRoute;
@@ -20,13 +21,12 @@ class AdminSidebar extends StatelessWidget {
           return Padding(
             padding: const EdgeInsets.only(left: 2, bottom: 2),
             child: Container(
-              width: 260,
+              width: 280,
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(24), 
                 border: Border.all(
-                  color: Colors.green, 
-                  width: 5.0, 
+                  color: Colors.green,
+                  width: 1,
                 ),
               ),
               child: Column(
@@ -56,7 +56,7 @@ class AdminSidebar extends StatelessWidget {
                               : null,
                         ),
                         const SizedBox(height: 12),
-            
+
                         // App Name
                         Text(
                           settings.appName,
@@ -73,118 +73,192 @@ class AdminSidebar extends StatelessWidget {
                   const Divider(
                     height: 20,
                     color: Colors.green,
-                    thickness: 2,
+                    thickness: 1,
                   ),
                   const SizedBox(height: 10),
-                  // MENU
-                  const Padding(
-                    padding: EdgeInsets.only(left: 24, bottom: 8),
-                    child: Text('MENU',
-                        style: TextStyle(
-                            fontSize: 16, color: Colors.black, fontWeight: FontWeight.w800)),
+                  // 2. MENU (CÓ THỂ CUỘN)
+                  Expanded(
+                    child: SingleChildScrollView(
+                      padding: EdgeInsets.zero,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const SizedBox(height: 10),
+
+                          // MENU
+                          const Padding(
+                            padding: EdgeInsets.only(left: 24, bottom: 8),
+                            child: Text('MENU',
+                                style: TextStyle(
+                                    fontSize: 16,
+                                    color: Colors.black,
+                                    fontWeight: FontWeight.w800)),
+                          ),
+
+                          AdminSidebarMenu(
+                            icon: Icons.dashboard_outlined,
+                            title: 'Bảng quản trị',
+                            isSelected: currentRoute == '/admin/dashboard',
+                            onTap: () =>
+                                Navigator.pushReplacementNamed(context, '/admin/dashboard'),
+                          ),
+                          AdminSidebarMenu(
+                            icon: Iconsax.receipt_text,
+                            title: 'Đơn hàng',
+                            isSelected: currentRoute == '/admin/orders',
+                            onTap: () => Navigator.pushReplacementNamed(context, '/admin/orders'),
+                          ),
+                          AdminSidebarMenu(
+                            icon: Icons.people_outline,
+                            title: 'Khách hàng',
+                            isSelected: currentRoute == '/admin/customers',
+                            onTap: () =>
+                                Navigator.pushReplacementNamed(context, '/admin/customers'),
+                          ),
+
+                          // Phê duyệt người bán
+                          AdminSidebarMenu(
+                            icon: Iconsax.user_tick,
+                            title: 'Phê duyệt người bán',
+                            isSelected: currentRoute == AppRoutes.sellerApproval,
+                            onTap: () => Navigator.pushReplacementNamed(
+                              context,
+                              AppRoutes.sellerApproval,
+                            ),
+                          ),
+
+                          // Danh sách người bán
+                          AdminSidebarMenu(
+                            icon: Iconsax.shop,
+                            title: 'Danh sách cửa hàng',
+                            isSelected: currentRoute == AppRoutes.sellerList,
+                            onTap: () => Navigator.pushReplacementNamed(
+                              context,
+                              AppRoutes.sellerList,
+                            ),
+                          ),
+
+                          // Phê duyệt sản phẩm
+                          AdminSidebarMenu(
+                            icon: Iconsax.box_tick,
+                            title: 'Phê duyệt sản phẩm',
+                            isSelected: currentRoute == AppRoutes.productApproval,
+                            onTap: () => Navigator.pushReplacementNamed(
+                              context,
+                              AppRoutes.productApproval,
+                            ),
+                          ),
+
+                          AdminSidebarMenu(
+                            icon: Icons.inventory_2_outlined,
+                            title: 'Sản phẩm',
+                            isSelected: currentRoute == '/admin/products',
+                            onTap: () => Navigator.pushReplacementNamed(context, '/admin/products'),
+                          ),
+
+                          AdminSidebarMenu(
+                            icon: Iconsax.message,
+                            title: 'Đánh giá',
+                            isSelected: currentRoute == '/admin/reports',
+                            onTap: () => Navigator.pushReplacementNamed(context, '/admin/reports'),
+                          ),
+                          AdminSidebarMenu(
+                            icon: Icons.category_outlined,
+                            title: 'Danh mục',
+                            isSelected: currentRoute == '/admin/categories',
+                            onTap: () =>
+                                Navigator.pushReplacementNamed(context, '/admin/categories'),
+                          ),
+                          AdminSidebarMenu(
+                            icon: Icons.branding_watermark_outlined,
+                            title: 'Thương hiệu',
+                            isSelected: currentRoute == '/admin/brands',
+                            onTap: () => Navigator.pushReplacementNamed(context, '/admin/brands'),
+                          ),
+                          AdminSidebarMenu(
+                            icon: Icons.view_carousel_outlined,
+                            title: 'Banners',
+                            isSelected: currentRoute == '/admin/banners',
+                            onTap: () => Navigator.pushReplacementNamed(context, '/admin/banners'),
+                          ),
+                          AdminSidebarMenu(
+                            icon: Icons.local_offer_outlined,
+                            title: 'Mã khuyến mãi',
+                            isSelected: currentRoute == '/admin/coupons',
+                            onTap: () => Navigator.pushReplacementNamed(context, '/admin/coupons'),
+                          ),
+                          AdminSidebarMenu(
+                            icon: Icons.image_outlined,
+                            title: 'Hình ảnh',
+                            isSelected: currentRoute == '/admin/media',
+                            onTap: () => Navigator.pushReplacementNamed(context, '/admin/media'),
+                          ),
+                          AdminSidebarMenu(
+                            icon: Icons.notifications_none_outlined,
+                            title: 'Thông báo',
+                            isSelected: currentRoute == '/admin/notifications',
+                            onTap: () =>
+                                Navigator.pushReplacementNamed(context, '/admin/notifications'),
+                          ),
+
+                          const SizedBox(height: 10),
+                        ],
+                      ),
+                    ),
                   ),
-            
-                  AdminSidebarMenu(
-                    icon: Icons.dashboard_outlined,
-                    title: 'Bảng quản trị',
-                    isSelected: currentRoute == '/admin/dashboard',
-                    onTap: () => Navigator.pushReplacementNamed(context, '/admin/dashboard'),
-                  ),
-                  AdminSidebarMenu(
-                    icon: Iconsax.receipt_text,
-                    title: 'Đơn hàng',
-                    isSelected: currentRoute == '/admin/orders',
-                    onTap: () => Navigator.pushReplacementNamed(context, '/admin/orders'),
-                  ),
-                  AdminSidebarMenu(
-                    icon: Icons.people_outline,
-                    title: 'Khách hàng',
-                    isSelected: currentRoute == '/admin/customers',
-                    onTap: () => Navigator.pushReplacementNamed(context, '/admin/customers'),
-                  ),
-                  AdminSidebarMenu(
-                    icon: Iconsax.message,
-                    title: 'Đánh giá',
-                    isSelected: currentRoute == '/admin/reports',
-                    onTap: () => Navigator.pushReplacementNamed(context, '/admin/reports'),
-                  ),
-                  AdminSidebarMenu(
-                    icon: Icons.inventory_2_outlined,
-                    title: 'Sản phẩm',
-                    isSelected: currentRoute == '/admin/products',
-                    onTap: () => Navigator.pushReplacementNamed(context, '/admin/products'),
-                  ),
-                  AdminSidebarMenu(
-                    icon: Icons.category_outlined,
-                    title: 'Danh mục',
-                    isSelected: currentRoute == '/admin/categories',
-                    onTap: () => Navigator.pushReplacementNamed(context, '/admin/categories'),
-                  ),
-                  AdminSidebarMenu(
-                    icon: Icons.branding_watermark_outlined,
-                    title: 'Thương hiệu',
-                    isSelected: currentRoute == '/admin/brands',
-                    onTap: () => Navigator.pushReplacementNamed(context, '/admin/brands'),
-                  ),
-                  AdminSidebarMenu(
-                    icon: Icons.view_carousel_outlined,
-                    title: 'Banners',
-                    isSelected: currentRoute == '/admin/banners',
-                    onTap: () => Navigator.pushReplacementNamed(context, '/admin/banners'),
-                  ),
-                  AdminSidebarMenu(
-                    icon: Icons.local_offer_outlined,
-                    title: 'Mã khuyến mãi',
-                    isSelected: currentRoute == '/admin/coupons',
-                    onTap: () => Navigator.pushReplacementNamed(context, '/admin/coupons'),
-                  ),
-                  AdminSidebarMenu(
-                    icon: Icons.image_outlined,
-                    title: 'Hình ảnh',
-                    isSelected: currentRoute == '/admin/media',
-                    onTap: () => Navigator.pushReplacementNamed(context, '/admin/media'),
-                  ),
-                  AdminSidebarMenu(
-                    icon: Icons.notifications_none_outlined,
-                    title: 'Thông báo',
-                    isSelected: currentRoute == '/admin/notifications',
-                    onTap: () => Navigator.pushReplacementNamed(context, '/admin/notifications'),
-                  ),
-            
+
+                  // 3. KHÁC (CỐ ĐỊNH PHÍA DƯỚI)
                   const Divider(
                     height: 10,
                     color: Colors.green,
-                    thickness: 2,
+                    thickness: 1,
                   ),
-                  const Spacer(),
-            
-                  // OTHER
+
                   const Padding(
-                    padding: EdgeInsets.only(left: 24, bottom: 8),
-                    child: Text(
-                      'KHÁC',
-                      style:
-                          TextStyle(fontSize: 16, color: Colors.black, fontWeight: FontWeight.w800),
+                    padding: EdgeInsets.only(left: 24, top: 8, bottom: 8),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        'KHÁC',
+                        style: TextStyle(
+                          fontSize: 16,
+                          color: Colors.black,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
                     ),
                   ),
-            
+
                   AdminSidebarMenu(
                     icon: Icons.person_outline,
                     title: 'Hồ sơ',
-                    isSelected: currentRoute == '/admin/profile',
-                    onTap: () => Navigator.pushReplacementNamed(context, '/admin/profile'),
+                    isSelected: currentRoute == AppRoutes.profile,
+                    onTap: () => Navigator.pushReplacementNamed(
+                      context,
+                      AppRoutes.profile,
+                    ),
                   ),
+
                   AdminSidebarMenu(
                     icon: Icons.settings_outlined,
                     title: 'Cài đặt',
-                    isSelected: currentRoute == '/admin/settings',
-                    onTap: () => Navigator.pushReplacementNamed(context, '/admin/settings'),
+                    isSelected: currentRoute == AppRoutes.setting,
+                    onTap: () => Navigator.pushReplacementNamed(
+                      context,
+                      AppRoutes.setting,
+                    ),
                   ),
+
                   AdminSidebarMenu(
                     icon: Icons.logout_outlined,
                     title: 'Đăng xuất',
-                    onTap: () => Navigator.pushReplacementNamed(context, '/admin/login'),
+                    onTap: () => Navigator.pushReplacementNamed(
+                      context,
+                      AppRoutes.adminLogin,
+                    ),
                   ),
+
+                  const SizedBox(height: 12),
                 ],
               ),
             ),

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:kc_admin_panel/Admin/controllers/user/user_controller.dart';
-import 'package:kc_admin_panel/Admin/models/order/order_model.dart';
+import 'package:kc_admin_panel/Admin/models/order/order_model_dashboard.dart';
 import 'package:kc_admin_panel/Admin/models/user/address_model.dart';
 import 'package:kc_admin_panel/Admin/models/user/user_model.dart';
+import 'package:kc_admin_panel/Admin/screens/order/order_detail_screen.dart';
 
 class CustomerDetailScreen extends StatefulWidget {
   final String userId;
@@ -32,9 +33,15 @@ class _CustomerDetailScreenState extends State<CustomerDetailScreen> {
       backgroundColor: const Color.fromARGB(255, 239, 238, 238),
       appBar: AppBar(
         backgroundColor: Color(0xFF34C759),
-        title: const Text("Chi tiết khách hàng", style: const TextStyle(color: Colors.white),),
+        title: const Text(
+          "Chi tiết khách hàng",
+          style: const TextStyle(color: Colors.white),
+        ),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.white,),
+          icon: const Icon(
+            Icons.arrow_back,
+            color: Colors.white,
+          ),
           onPressed: () => Navigator.pop(context),
         ),
       ),
@@ -94,9 +101,10 @@ class _CustomerDetailScreenState extends State<CustomerDetailScreen> {
                                 ],
                               ),
                               const SizedBox(height: 20),
-                              _infoRow("Tên người dùng", user.username.isNotEmpty ? user.username : "—"),
                               _infoRow(
-                                  "Số điện thoại", user.phoneNumber.isNotEmpty ? user.phoneNumber : "—"),
+                                  "Tên người dùng", user.username.isNotEmpty ? user.username : "—"),
+                              _infoRow("Số điện thoại",
+                                  user.phoneNumber.isNotEmpty ? user.phoneNumber : "—"),
                               _infoRow("Quốc gia", "Việt Nam"),
                             ],
                           ),
@@ -212,7 +220,7 @@ class _CustomerDetailScreenState extends State<CustomerDetailScreen> {
                                                 "Tổng cộng: ${order.totalAmount.toStringAsFixed(0)}vnđ"),
                                             Text(
                                               order.orderDate != null
-                                                  ? "${order.orderDate!.toDate().day}/${order.orderDate!.toDate().month}/${order.orderDate!.toDate().year}"
+                                                  ? "${order.orderDate!.day}/${order.orderDate!.month}/${order.orderDate!.year}"
                                                   : "",
                                               style: const TextStyle(fontSize: 12),
                                             ),
@@ -235,10 +243,11 @@ class _CustomerDetailScreenState extends State<CustomerDetailScreen> {
                                           ),
                                         ),
                                         onTap: () {
-                                          // TODO: Mở chi tiết đơn hàng
-                                          ScaffoldMessenger.of(context).showSnackBar(
-                                            SnackBar(
-                                                content: Text("Chi tiết đơn hàng ${order.id}")),
+                                          Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (_) => OrderDetailScreen(order: order),
+                                            ),
                                           );
                                         },
                                       ),
